@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { BadgeCheck, Crosshair, Database, ExternalLink, ListOrdered, Navigation, Satellite, Waves } from "lucide-react";
 
-import satelliteImage from "@/assets/pakistan-sentinel2.jpg.asset.json";
+import satelliteImage from "@/assets/pakistan-sentinel2.jpg";
 import { cn } from "@/lib/utils";
 import { MAP_H, MAP_W, PROVINCES, project } from "@/components/site/pakistanMap";
 import {
@@ -129,7 +129,7 @@ export function DashboardMock() {
           <div className="relative overflow-hidden rounded-[12px] border border-outline-variant bg-surface-high">
             <div className="relative aspect-[1000/916] w-full">
               <img
-                src={satelliteImage.url}
+                src={satelliteImage}
                 alt="Sentinel-2 satellite image of Pakistan with province boundaries"
                 width={1600}
                 height={1466}

@@ -36,11 +36,11 @@ const MINERALS = [
     region: "Chagai · Reko Diq · Saindak",
     img: copperImg,
     alt: "Copper ore specimen with green malachite and bornite",
-    body: "The Tethyan porphyry belt hosts one of the world's largest undeveloped copper-gold deposits. Copper is the wiring of AI data centres, EV motors and national power grids.",
+    body: "Pakistan's western belt holds some of the world's largest undeveloped copper-gold deposits. Copper is essential for AI data centres, electric vehicles, and national power grids.",
     uses: ["AI chips & data centres", "Power grids", "EV motors"],
     facts: [
-      ["Deposit type", "Porphyry Cu-Au"],
-      ["Key signal", "Phyllic alteration"],
+      ["Deposit style", "Large copper-gold"],
+      ["Satellite clue", "Clay & iron halos"],
     ],
   },
   {
@@ -49,11 +49,11 @@ const MINERALS = [
     region: "Muslim Bagh · Zhob · Lasbela",
     img: chromiteImg,
     alt: "Black metallic chromite ore specimen",
-    body: "Podiform chromite in Balochistan's ophiolites is high-grade metallurgical ore — the base of stainless steel and superalloys used in aerospace and defence.",
-    uses: ["Aerospace superalloys", "Defence steel", "Stainless steel"],
+    body: "Balochistan's chromite belts produce high-grade ore used to make stainless steel and heat-resistant alloys for aerospace and industry.",
+    uses: ["Aerospace alloys", "Industrial steel", "Stainless steel"],
     facts: [
-      ["Export spec", "40–48% Cr₂O₃"],
-      ["Host rock", "Serpentinised peridotite"],
+      ["Export grade", "40–48% Cr₂O₃"],
+      ["Host rock", "Dark ultramafic rock"],
     ],
   },
   {
@@ -62,10 +62,10 @@ const MINERALS = [
     region: "Khyber Pakhtunkhwa · Gilgit-Baltistan",
     img: lithiumImg,
     alt: "Pink spodumene and lilac lepidolite lithium mineral specimens",
-    body: "Pegmatite fields in the northern ranges carry spodumene, lepidolite and rare-earth bearing minerals — feedstock for next-generation solid-state batteries.",
-    uses: ["Solid-state batteries", "Permanent magnets", "Grid storage"],
+    body: "Mountain rock belts in northern Pakistan carry lithium and rare-earth minerals — key raw materials for EV batteries and modern electronics.",
+    uses: ["EV batteries", "Permanent magnets", "Grid storage"],
     facts: [
-      ["Deposit type", "LCT pegmatite"],
+      ["Deposit style", "Hard-rock lithium"],
       ["Key minerals", "Spodumene, lepidolite"],
     ],
   },
@@ -74,8 +74,8 @@ const MINERALS = [
 function Minerals() {
   return (
     <>
-      <PageIntro label="Critical minerals" title="The mineral systems we screen for.">
-        Three systems the world's supply chains need — screened anywhere, with worked examples from our Pakistan hubs.
+      <PageIntro label="Critical minerals" title="The minerals we help you find.">
+        Three high-demand mineral groups we scan for anywhere in the world, with examples from Pakistan.
       </PageIntro>
 
       <section className="mx-auto max-w-7xl px-4 pb-8 sm:px-6">

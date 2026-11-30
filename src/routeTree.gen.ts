@@ -12,9 +12,14 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdvisorRouteImport } from './routes/advisor'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as DeepTechRouteImport } from './routes/deep-tech'
+import { Route as DemosRouteImport } from './routes/demos'
+import { Route as DiscoveryRouteImport } from './routes/discovery'
+import { Route as ExplorationRouteImport } from './routes/exploration'
 import { Route as MineralsRouteImport } from './routes/minerals'
 import { Route as PartnersRouteImport } from './routes/partners'
+import { Route as PostDiscoveryRouteImport } from './routes/post-discovery'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as ResearchRouteImport } from './routes/research'
 import { Route as SolutionsRouteImport } from './routes/solutions'
@@ -36,9 +41,29 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DeepTechRoute = DeepTechRouteImport.update({
   id: '/deep-tech',
   path: '/deep-tech',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemosRoute = DemosRouteImport.update({
+  id: '/demos',
+  path: '/demos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DiscoveryRoute = DiscoveryRouteImport.update({
+  id: '/discovery',
+  path: '/discovery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExplorationRoute = ExplorationRouteImport.update({
+  id: '/exploration',
+  path: '/exploration',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MineralsRoute = MineralsRouteImport.update({
@@ -49,6 +74,11 @@ const MineralsRoute = MineralsRouteImport.update({
 const PartnersRoute = PartnersRouteImport.update({
   id: '/partners',
   path: '/partners',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PostDiscoveryRoute = PostDiscoveryRouteImport.update({
+  id: '/post-discovery',
+  path: '/post-discovery',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PricingRoute = PricingRouteImport.update({
@@ -81,9 +111,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/advisor': typeof AdvisorRoute
   '/contact': typeof ContactRoute
+  '/dashboard': typeof DashboardRoute
   '/deep-tech': typeof DeepTechRoute
+  '/demos': typeof DemosRoute
+  '/discovery': typeof DiscoveryRoute
+  '/exploration': typeof ExplorationRoute
   '/minerals': typeof MineralsRoute
   '/partners': typeof PartnersRoute
+  '/post-discovery': typeof PostDiscoveryRoute
   '/pricing': typeof PricingRoute
   '/research': typeof ResearchRoute
   '/solutions': typeof SolutionsRoute
@@ -94,9 +129,14 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/advisor': typeof AdvisorRoute
   '/contact': typeof ContactRoute
+  '/dashboard': typeof DashboardRoute
   '/deep-tech': typeof DeepTechRoute
+  '/demos': typeof DemosRoute
+  '/discovery': typeof DiscoveryRoute
+  '/exploration': typeof ExplorationRoute
   '/minerals': typeof MineralsRoute
   '/partners': typeof PartnersRoute
+  '/post-discovery': typeof PostDiscoveryRoute
   '/pricing': typeof PricingRoute
   '/research': typeof ResearchRoute
   '/solutions': typeof SolutionsRoute
@@ -108,9 +148,14 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/advisor': typeof AdvisorRoute
   '/contact': typeof ContactRoute
+  '/dashboard': typeof DashboardRoute
   '/deep-tech': typeof DeepTechRoute
+  '/demos': typeof DemosRoute
+  '/discovery': typeof DiscoveryRoute
+  '/exploration': typeof ExplorationRoute
   '/minerals': typeof MineralsRoute
   '/partners': typeof PartnersRoute
+  '/post-discovery': typeof PostDiscoveryRoute
   '/pricing': typeof PricingRoute
   '/research': typeof ResearchRoute
   '/solutions': typeof SolutionsRoute
@@ -123,9 +168,14 @@ export interface FileRouteTypes {
     | '/'
     | '/advisor'
     | '/contact'
+    | '/dashboard'
     | '/deep-tech'
+    | '/demos'
+    | '/discovery'
+    | '/exploration'
     | '/minerals'
     | '/partners'
+    | '/post-discovery'
     | '/pricing'
     | '/research'
     | '/solutions'
@@ -136,9 +186,14 @@ export interface FileRouteTypes {
     | '/'
     | '/advisor'
     | '/contact'
+    | '/dashboard'
     | '/deep-tech'
+    | '/demos'
+    | '/discovery'
+    | '/exploration'
     | '/minerals'
     | '/partners'
+    | '/post-discovery'
     | '/pricing'
     | '/research'
     | '/solutions'
@@ -149,9 +204,14 @@ export interface FileRouteTypes {
     | '/'
     | '/advisor'
     | '/contact'
+    | '/dashboard'
     | '/deep-tech'
+    | '/demos'
+    | '/discovery'
+    | '/exploration'
     | '/minerals'
     | '/partners'
+    | '/post-discovery'
     | '/pricing'
     | '/research'
     | '/solutions'
@@ -163,9 +223,14 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdvisorRoute: typeof AdvisorRoute
   ContactRoute: typeof ContactRoute
+  DashboardRoute: typeof DashboardRoute
   DeepTechRoute: typeof DeepTechRoute
+  DemosRoute: typeof DemosRoute
+  DiscoveryRoute: typeof DiscoveryRoute
+  ExplorationRoute: typeof ExplorationRoute
   MineralsRoute: typeof MineralsRoute
   PartnersRoute: typeof PartnersRoute
+  PostDiscoveryRoute: typeof PostDiscoveryRoute
   PricingRoute: typeof PricingRoute
   ResearchRoute: typeof ResearchRoute
   SolutionsRoute: typeof SolutionsRoute
@@ -196,11 +261,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/deep-tech': {
       id: '/deep-tech'
       path: '/deep-tech'
       fullPath: '/deep-tech'
       preLoaderRoute: typeof DeepTechRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demos': {
+      id: '/demos'
+      path: '/demos'
+      fullPath: '/demos'
+      preLoaderRoute: typeof DemosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/discovery': {
+      id: '/discovery'
+      path: '/discovery'
+      fullPath: '/discovery'
+      preLoaderRoute: typeof DiscoveryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/exploration': {
+      id: '/exploration'
+      path: '/exploration'
+      fullPath: '/exploration'
+      preLoaderRoute: typeof ExplorationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/minerals': {
@@ -215,6 +308,13 @@ declare module '@tanstack/react-router' {
       path: '/partners'
       fullPath: '/partners'
       preLoaderRoute: typeof PartnersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/post-discovery': {
+      id: '/post-discovery'
+      path: '/post-discovery'
+      fullPath: '/post-discovery'
+      preLoaderRoute: typeof PostDiscoveryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pricing': {
@@ -259,9 +359,14 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdvisorRoute: AdvisorRoute,
   ContactRoute: ContactRoute,
+  DashboardRoute: DashboardRoute,
   DeepTechRoute: DeepTechRoute,
+  DemosRoute: DemosRoute,
+  DiscoveryRoute: DiscoveryRoute,
+  ExplorationRoute: ExplorationRoute,
   MineralsRoute: MineralsRoute,
   PartnersRoute: PartnersRoute,
+  PostDiscoveryRoute: PostDiscoveryRoute,
   PricingRoute: PricingRoute,
   ResearchRoute: ResearchRoute,
   SolutionsRoute: SolutionsRoute,

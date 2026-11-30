@@ -33,20 +33,47 @@ export function DataSourcesStrip() {
 
 export function SiteFooter() {
   return (
-    <footer className="bg-background">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
+    <footer className="border-t border-outline-variant bg-surface-low">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
         <div className="max-w-sm">
           <Logo />
           <p className="mt-4 type-body-md text-muted-foreground">
-            Mineral prospectivity screening and geologist-reviewed zones for concessions in any
-            country. Launch region: {BRAND.launchRegion}.
+            Simple satellite mineral scans, drilling records, and custom mine operations software —
+            built for mining teams in any country.
           </p>
-          <p className="mt-6 flex items-center gap-2 type-label-lg text-foreground">
+          <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-outline-variant bg-surface-lowest px-3.5 py-1.5 type-label-lg text-foreground shadow-elev-1">
             <Globe2 className="size-4 text-primary" /> {BRAND.domain}
-          </p>
+          </div>
         </div>
+
         <div>
-          <p className="type-label-sm uppercase text-muted-foreground">Platform</p>
+          <p className="type-label-sm uppercase text-primary">Solutions</p>
+          <ul className="mt-4 space-y-2.5">
+            <li>
+              <Link to="/exploration" className="type-body-md text-foreground hover:text-primary">
+                1. Find Minerals
+              </Link>
+            </li>
+            <li>
+              <Link to="/discovery" className="type-body-md text-foreground hover:text-primary">
+                2. Drill &amp; Prove
+              </Link>
+            </li>
+            <li>
+              <Link to="/post-discovery" className="type-body-md text-foreground hover:text-primary">
+                3. Run the Mine
+              </Link>
+            </li>
+            <li>
+              <Link to="/dashboard" className="type-body-md text-foreground hover:text-primary">
+                Client Dashboard
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <p className="type-label-sm uppercase text-primary">Platform</p>
           <ul className="mt-4 space-y-2.5">
             {NAV_LINKS.map((l) => (
               <li key={l.to}>
@@ -57,17 +84,23 @@ export function SiteFooter() {
             ))}
           </ul>
         </div>
+
         <div>
-          <p className="type-label-sm uppercase text-muted-foreground">Company</p>
+          <p className="type-label-sm uppercase text-primary">Contact</p>
           <ul className="mt-4 space-y-2.5">
             <li>
-              <Link to="/contact" className="type-body-md text-foreground hover:text-primary">
-                Request an Area Audit
+              <Link to="/contact" className="type-body-md font-medium text-foreground hover:text-primary">
+                Contact Us
               </Link>
             </li>
             <li>
-              <Link to="/minerals" className="type-body-md text-foreground hover:text-primary">
-                Critical minerals
+              <Link to="/contact" className="type-body-md text-foreground hover:text-primary">
+                Request Area Audit
+              </Link>
+            </li>
+            <li>
+              <Link to="/partners" className="type-body-md text-foreground hover:text-primary">
+                Partner With Us
               </Link>
             </li>
             <li>
@@ -75,13 +108,24 @@ export function SiteFooter() {
                 AI Site Advisor
               </Link>
             </li>
+            <li>
+              <Link to="/minerals" className="type-body-md text-foreground hover:text-primary">
+                Critical Minerals
+              </Link>
+            </li>
+            <li>
+              <Link to="/research" className="type-body-md text-foreground hover:text-primary">
+                Research
+              </Link>
+            </li>
           </ul>
         </div>
       </div>
-      <div className="border-t border-outline-variant">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 type-body-md text-muted-foreground sm:flex-row sm:justify-between sm:px-6">
+
+      <div className="border-t border-outline-variant bg-surface-lowest">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 type-body-md text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <span>© {new Date().getFullYear()} {BRAND.name}</span>
-          <span>Screening concessions worldwide · launched in Pakistan</span>
+          <span>Exploration · Discovery · Mine Operations · Worldwide</span>
         </div>
       </div>
     </footer>

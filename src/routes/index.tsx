@@ -9,6 +9,7 @@ import {
   Gem,
   Globe2,
   Landmark,
+  LayoutDashboard,
   MapPinned,
   Pickaxe,
   Radar,
@@ -19,6 +20,7 @@ import {
 } from "lucide-react";
 
 import heroImg from "@/assets/hero-laptop-map.jpg";
+import heroMineImg from "@/assets/hero-mine.jpg";
 import satelliteImg from "@/assets/card-satellite.jpg";
 import gspImg from "@/assets/card-gsp-data.jpg";
 import partnerApiImg from "@/assets/card-partner-api.jpg";
@@ -55,10 +57,10 @@ export const Route = createFileRoute("/")({
 });
 
 const DELIVERABLES = [
-  "Prospectivity map for any country",
-  "Zones reviewed by a geologist",
-  "Sentinel-2 · ASTER · Random Forest",
-  "GeoTIFF, KML & PDF you can field-check",
+  "Works for mines in any country",
+  "Every top spot checked by a geologist",
+  "Ready in days, not months",
+  "Simple PDF & Google Earth maps",
 ];
 
 const SERVICES: Service[] = [
@@ -68,11 +70,11 @@ const SERVICES: Service[] = [
     status: capability("screening").status,
     image: satelliteImg,
     imageAlt: "Earth seen from orbit at night",
-    caption: "Sentinel-2 · ASTER · Random Forest",
+    caption: "Satellite AI scan",
     captionIcon: Radar,
-    title: "Mineral Prospectivity Screening",
-    body: "We score every cell of your area for copper, gold, chromite and other mineral systems using satellite spectra, terrain and known occurrences.",
-    outcome: "You get: ranked prospectivity map",
+    title: "Satellite Mineral Scan",
+    body: "We score every part of your area for copper, gold, chromite, and other minerals using satellite imagery and local rock data.",
+    outcome: "You get: ranked target map",
   },
   {
     n: "02",
@@ -82,8 +84,8 @@ const SERVICES: Service[] = [
     imageAlt: "Geologist reviewing a printed geological map beside rock samples",
     caption: "Human-checked targets",
     captionIcon: FileCheck2,
-    title: "Reviewed Zones",
-    body: "A geologist checks the top-ranked cells against mapped geology, structure and survey records. Only zones that pass are delivered — with a written note.",
+    title: "Geologist-Checked Spots",
+    body: "A real geologist checks the top-scoring spots against rock maps and past surveys — and writes clear field notes for your team.",
     outcome: "You get: field-ready zones",
   },
   {
@@ -92,10 +94,10 @@ const SERVICES: Service[] = [
     status: capability("api").status,
     image: partnerApiImg,
     imageAlt: "Laptop and monitor showing a GIS map with mineral anomaly points",
-    caption: "REST API · GeoJSON",
+    caption: "Data API · GeoJSON",
     captionIcon: Code2,
-    title: "Partner API & Data Layer",
-    body: "Consultancies and platforms will pull reviewed zones and prospectivity scores straight into their own GIS. Pilot partners get early access.",
+    title: "Partner Data API",
+    body: "Mining software and consulting firms can pull our checked mineral targets directly into their own maps and dashboards.",
     outcome: "For partners & platforms",
   },
   {
@@ -104,41 +106,41 @@ const SERVICES: Service[] = [
     status: capability("blending").status,
     image: oreGradeImg,
     imageAlt: "Geologist testing an ore sample with a handheld analyser",
-    caption: "Grade control",
+    caption: "Quality control",
     captionIcon: Gem,
     title: "Ore Blending & Quality",
-    body: "Stockpile grade tracking and blend ratios to hit a buyer's spec — for example 42% Cr₂O₃ — so shipments aren't rejected at port.",
+    body: "Track stockpile quality and mix ore accurately so every shipment meets buyer standards without port rejections.",
     outcome: "Chromite, copper, barite",
   },
 ];
 
 const FACTS = [
-  { value: "10 m", label: "Sentinel-2 visible & near-infrared resolution", source: "ESA" },
-  { value: "5 days", label: "Sentinel-2 revisit over every land surface", source: "ESA" },
-  { value: "14", label: "ASTER spectral bands, six in short-wave infrared", source: "NASA" },
-  { value: "4", label: "Launch hubs in Pakistan, more on request", source: "TechMining" },
+  { value: "10 m", label: "Sharp satellite image detail on the ground", source: "ESA" },
+  { value: "5 days", label: "Fresh satellite pass over every country", source: "ESA" },
+  { value: "14", label: "Infrared bands to spot mineral-rich rock", source: "NASA" },
+  { value: "4", label: "Active test regions in Pakistan", source: "TechMining" },
 ];
 
 const STEPS = [
   {
     icon: MapPinned,
-    title: "Send your area",
-    body: "A concession polygon, licence block or just coordinates — in any country.",
+    title: "Share your location",
+    body: "Send us your mine boundary, lease map, or simple GPS coordinates — anywhere in the world.",
   },
   {
     icon: ScanSearch,
-    title: "We screen it",
-    body: "Sentinel-2 and ASTER spectra, terrain and known occurrences feed a Random Forest that scores every cell.",
+    title: "Satellites scan the ground",
+    body: "Our AI checks satellite images to spot rock and soil patterns linked to copper, gold, chromite, and other minerals.",
   },
   {
     icon: FileCheck2,
-    title: "A geologist reviews",
-    body: "Top-ranked cells are checked against geology and structure. Passing cells become Reviewed Zones.",
+    title: "A geologist verifies it",
+    body: "A real geologist checks the top spots against rock maps so you only get practical, realistic targets.",
   },
   {
     icon: Pickaxe,
-    title: "You go to the field",
-    body: "GeoTIFF, KML and a PDF note your team can load on a tablet and check on the ground.",
+    title: "Your team goes to work",
+    body: "Get a clear PDF report and Google Earth map your team can open on any phone or tablet in the field.",
   },
 ];
 
@@ -163,12 +165,11 @@ function Index() {
             techminingglobal.com · Mineral prospectivity screening, worldwide
           </span>
           <h1 className="mt-6 type-display-lg text-foreground">
-            Screen any concession for minerals. <span className="text-primary">Get zones a geologist has reviewed.</span>
+            Find the best mineral spots. <span className="text-primary">Checked by a geologist before you drill.</span>
           </h1>
           <p className="mt-6 max-w-xl type-body-lg text-muted-foreground">
-            TechMining Global ranks the ground inside your licence using ESA Sentinel-2 and NASA ASTER
-            satellite data and a Random Forest prospectivity model — then a geologist checks the best
-            zones before you spend on a single hole.
+            Send us your site location. Our satellite AI scans the ground and highlights the strongest
+            mineral spots — then a real geologist reviews them before you spend money drilling.
           </p>
 
           <ul className="mt-6 grid max-w-xl gap-2.5 sm:grid-cols-2">
@@ -189,8 +190,8 @@ function Index() {
               </Link>
             </Button>
             <Button size="lg" variant="tonal" asChild>
-              <Link to="/hubs">
-                <MapPinned /> Explore regional hubs
+              <Link to="/dashboard">
+                <LayoutDashboard /> Dashboard View
               </Link>
             </Button>
           </div>
@@ -241,16 +242,88 @@ function Index() {
         </div>
       </section>
 
+      {/* Three tracks: Exploration -> Discovery & Validation -> Mine Operations */}
+      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
+        <div className="grid gap-4 lg:grid-cols-3">
+          {[
+            {
+              stage: "Stage 01 · Before Drilling",
+              status: "Live" as const,
+              title: "1. Find Minerals",
+              body: "Find the best mineral spots using satellite scans checked by a geologist — delivered as clear PDF and Google Earth maps.",
+              cta: "See Exploration",
+              to: "/exploration" as const,
+              image: satelliteImg,
+              imageAlt: "Satellite view of mineral belts for exploration scanning",
+            },
+            {
+              stage: "Stage 02 · Field & Lab",
+              status: "Planned" as const,
+              title: "2. Drill & Prove",
+              body: "Organize field visits, drill-hole logs, rock samples, and lab test results in one workspace to prove a discovery.",
+              cta: "See Discovery",
+              to: "/discovery" as const,
+              image: gspImg,
+              imageAlt: "Geologist reviewing geological maps and rock samples in the field",
+            },
+            {
+              stage: "Stage 03 · Active Mines",
+              status: "Planned" as const,
+              title: "3. Run the Mine",
+              body: "Custom software for active mines: track trucks, fuel, ore quality, spare parts, plant drawings, and maintenance.",
+              cta: "Discover Operations",
+              to: "/post-discovery" as const,
+              image: heroMineImg,
+              imageAlt: "Open-pit mining operations and haulage site",
+            },
+          ].map((track) => (
+            <Link
+              key={track.title}
+              to={track.to}
+              className="group relative flex min-h-[410px] flex-col justify-between overflow-hidden rounded-[28px] border border-outline-variant bg-slate-950 p-6 sm:min-h-[440px] sm:p-7"
+            >
+              <img
+                src={track.image}
+                alt={track.imageAlt}
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-slate-950/20"
+              />
+
+              <div className="relative z-10 flex items-center justify-between gap-2">
+                <span className="rounded-full bg-white/15 px-3 py-1 type-label-sm uppercase tracking-wider text-white backdrop-blur-md">
+                  {track.stage}
+                </span>
+                <StatusBadge status={track.status} />
+              </div>
+
+              <div className="relative z-10 mt-auto pt-20">
+                <h2 className="type-headline-md text-white">{track.title}</h2>
+                <p className="mt-2.5 type-body-md text-white/85">{track.body}</p>
+                <span className="mt-6 inline-flex items-center gap-3 rounded-full bg-white py-2.5 pr-2.5 pl-5 type-label-lg text-slate-950 shadow-elev-2 transition-colors group-hover:bg-primary-container group-hover:text-on-primary-container">
+                  {track.cta}
+                  <span className="grid size-7 place-items-center rounded-full bg-slate-950 text-white transition-transform group-hover:translate-x-0.5">
+                    <ArrowRight className="size-4" />
+                  </span>
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       {/* Two core outputs + capabilities */}
       <section className="bg-surface-low py-16 md:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex flex-col gap-4 md:flex-row md:items-end">
             <div className="max-w-2xl">
               <SectionLabel>The platform</SectionLabel>
-              <h2 className="mt-3 type-headline-lg">Two core outputs. Every capability labelled Live or Planned.</h2>
+              <h2 className="mt-3 type-headline-lg">Two clear deliverables. Honest Live vs Planned status.</h2>
               <p className="mt-3 type-body-lg text-muted-foreground">
-                Prospectivity Screening tells you where to look. Reviewed Zones tell you where a
-                geologist agrees. Anything still on our roadmap is marked Planned — so you know exactly what you're buying.
+                First, our AI scans your area to find the best mineral spots. Second, a real geologist
+                checks them. Anything still in development is marked Planned.
               </p>
             </div>
             <Link to="/solutions" className="type-label-lg text-primary hover:underline md:ml-auto">
@@ -310,18 +383,37 @@ function Index() {
 
       {/* How it works */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-20">
-        <SectionLabel>How an Area Audit works</SectionLabel>
-        <h2 className="mt-3 max-w-2xl type-headline-lg">From coordinates to reviewed zones.</h2>
-        <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="flex flex-col gap-4 md:flex-row md:items-end">
+          <div className="max-w-2xl">
+            <SectionLabel>How it works</SectionLabel>
+            <h2 className="mt-3 type-headline-lg">Four simple steps from your map to field targets.</h2>
+            <p className="mt-3 type-body-lg text-muted-foreground">
+              No complex GIS software required. You share the area, we do the satellite analysis and geologist review.
+            </p>
+          </div>
+          <Button variant="tonal" className="w-fit md:ml-auto" asChild>
+            <Link to="/demos">
+              See a live sample <ArrowRight />
+            </Link>
+          </Button>
+        </div>
+
+        <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((step, i) => (
-            <li key={step.title} className="card-outlined p-6">
-              <div className="flex items-center gap-3">
-                <span className="grid size-11 place-items-center rounded-[12px] bg-primary-container text-on-primary-container">
-                  <step.icon className="size-5" />
+            <li
+              key={step.title}
+              className="group relative flex flex-col overflow-hidden rounded-[24px] border border-outline-variant bg-surface-lowest p-6 shadow-elev-1 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-elev-2"
+            >
+              <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary/80 via-primary to-primary-container" />
+              <div className="flex items-center justify-between pt-1">
+                <span className="grid size-12 place-items-center rounded-[14px] bg-primary-container text-on-primary-container">
+                  <step.icon className="size-6" />
                 </span>
-                <span className="font-mono text-[13px] text-muted-foreground">Step 0{i + 1}</span>
+                <span className="rounded-full bg-surface-low px-3 py-1 font-mono text-[12px] font-semibold text-primary">
+                  0{i + 1}
+                </span>
               </div>
-              <h3 className="mt-5 type-title-lg">{step.title}</h3>
+              <h3 className="mt-6 type-title-lg text-foreground">{step.title}</h3>
               <p className="mt-2 type-body-md text-muted-foreground">{step.body}</p>
             </li>
           ))}
@@ -336,41 +428,46 @@ function Index() {
               <SectionLabel>Regional hubs · Pakistan launch region</SectionLabel>
               <h2 className="mt-3 type-headline-lg">Four belts we know in depth.</h2>
               <p className="mt-3 type-body-lg text-muted-foreground">
-                Real Sentinel-2 imagery, published deposit figures and the spectral targets we screen
-                for in each hub.
+                Real satellite imagery, public deposit data, and the key minerals we screen in each region.
               </p>
             </div>
             <Link to="/hubs" className="type-label-lg text-primary hover:underline md:ml-auto">
               All hubs →
             </Link>
           </div>
-          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {HUBS.map((h) => (
               <li key={h.slug}>
                 <Link
                   to="/hubs/$slug"
                   params={{ slug: h.slug }}
-                  className="group card-outlined flex h-full flex-col overflow-hidden"
+                  className="group flex h-full flex-col overflow-hidden rounded-[24px] border border-outline-variant bg-surface-lowest shadow-elev-1 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-elev-2"
                 >
-                  <div className="aspect-[16/10] overflow-hidden bg-surface-high">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-slate-900">
                     <img
                       src={h.image}
                       alt={`Sentinel-2 view of the ${h.name} hub`}
                       width={1600}
                       height={1000}
                       loading="lazy"
-                      className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                      className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
                     />
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-transparent"
+                    />
+                    <span className="absolute bottom-2.5 left-3 rounded-full bg-white/90 px-2.5 py-0.5 text-[11px] font-medium text-slate-900 backdrop-blur-sm">
+                      {h.region}
+                    </span>
                   </div>
                   <div className="flex flex-1 flex-col p-5">
-                    <p className="type-label-sm uppercase text-muted-foreground">{h.region}</p>
-                    <h3 className="mt-1 type-title-lg group-hover:text-primary">{h.name}</h3>
+                    <h3 className="type-title-lg text-foreground group-hover:text-primary">{h.name}</h3>
                     <p className="mt-1 type-body-md text-muted-foreground">{h.focus.join(" · ")}</p>
-                    <div className="mt-auto flex flex-wrap gap-2 pt-4 type-label-sm text-muted-foreground">
-                      <span className="flex items-center gap-1.5">
+                    <div className="mt-auto flex flex-nowrap items-center gap-2 pt-4 text-[11px] text-muted-foreground">
+                      <span className="flex items-center gap-1 whitespace-nowrap">
                         Screening <StatusBadge status={h.screening} />
                       </span>
-                      <span className="flex items-center gap-1.5">
+                      <span className="flex items-center gap-1 whitespace-nowrap">
                         Zones <StatusBadge status={h.reviewedZones} />
                       </span>
                     </div>

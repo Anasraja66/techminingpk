@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { CheckCircle2, Clock, MapPin, Phone } from "lucide-react";
+import { CheckCircle2, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -14,6 +14,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { PageIntro } from "@/components/site/PageIntro";
+import { submitAuditRequest } from "@/lib/leads.functions";
+import { BRAND } from "@/lib/platform";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -41,15 +43,35 @@ const MINERALS = ["Copper / Gold", "Chromite", "Lithium / Rare earths", "Gemston
 function Contact() {
   const [mineral, setMineral] = useState("");
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!mineral) {
       toast.error("Please choose a mineral type.");
       return;
     }
-    setSent(true);
-    toast.success("Request received. We'll be in touch within one working day.");
+    const form = new FormData(e.currentTarget);
+    setSubmitting(true);
+    try {
+      const res = await submitAuditRequest({
+        data: {
+          name: String(form.get("name") || ""),
+          country: String(form.get("country") || ""),
+          concession: String(form.get("concession") || ""),
+          mineral,
+          contact: String(form.get("reach") || ""),
+        },
+      });
+      if (!res.ok) {
+        toast.error(res.error);
+        return;
+      }
+      setSent(true);
+      toast.success("Request received. We'll be in touch within one working day.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -108,8 +130,8 @@ function Contact() {
                 <Input id="reach" name="reach" required placeholder="Phone with country code, or email" />
               </div>
               <div className="flex flex-wrap items-center gap-4 pt-2 sm:col-span-2">
-                <Button type="submit" size="lg">
-                  Send request
+                <Button type="submit" size="lg" disabled={submitting}>
+                  {submitting ? "Sending..." : "Send request"}
                 </Button>
                 <p className="type-body-md text-muted-foreground">No obligation. We reply within a working day.</p>
               </div>
@@ -119,9 +141,10 @@ function Contact() {
 
         <aside className="space-y-3">
           {[
-            { icon: MapPin, title: "Coverage", body: "Area Audits in any country · Pakistan hubs" },
-            { icon: Clock, title: "Response time", body: "Within one working day" },
-            { icon: Phone, title: "Services", body: "Area Audit · Mineral Intelligence Pilot" },
+            { icon: Mail, title: "Email", body: BRAND.infoEmail, href: `mailto:${BRAND.infoEmail}` },
+            { icon: Phone, title: "Phone / WhatsApp", body: BRAND.phone, href: BRAND.phoneHref },
+            { icon: MapPin, title: "Office", body: BRAND.address },
+            { icon: Clock, title: "Response time", body: "Within one working day · Any country" },
           ].map((i) => (
             <div key={i.title} className="card-filled flex items-start gap-4 p-5">
               <span className="grid size-10 shrink-0 place-items-center rounded-full bg-primary-container text-on-primary-container">
@@ -129,7 +152,13 @@ function Contact() {
               </span>
               <div>
                 <p className="type-title-md">{i.title}</p>
-                <p className="type-body-md text-muted-foreground">{i.body}</p>
+                {i.href ? (
+                  <a href={i.href} className="type-body-md text-primary hover:underline">
+                    {i.body}
+                  </a>
+                ) : (
+                  <p className="type-body-md text-muted-foreground">{i.body}</p>
+                )}
               </div>
             </div>
           ))}

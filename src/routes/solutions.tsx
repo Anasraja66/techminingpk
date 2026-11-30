@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Check, FileCheck2, ScanSearch } from "lucide-react";
 
+import gspImg from "@/assets/card-gsp-data.jpg";
+import satelliteImg from "@/assets/card-satellite.jpg";
 import { Button } from "@/components/ui/button";
 import { CtaBand } from "@/components/site/CtaBand";
 import { PageIntro, SectionLabel } from "@/components/site/PageIntro";
@@ -32,75 +34,95 @@ const CORE = [
   {
     cap: capability("screening"),
     icon: ScanSearch,
+    image: satelliteImg,
+    imageAlt: "Satellite view of mineral belts",
     lead: "Where should we look?",
     points: [
-      "Sentinel-2 and ASTER band ratios for clay, sericite, iron oxide and Mg-OH minerals",
-      "Terrain, structure and known occurrences as extra model inputs",
-      "Random Forest score from 0 to 1 for every cell in your area",
+      "Satellite scans spot rock and soil patterns linked to copper, gold, and chromite",
+      "Elevation, terrain, and known local mines are included in the analysis",
+      "Every part of your area gets a clear 0–1 mineral likelihood score",
     ],
     spec: [
-      ["Imagery", "10–30 m"],
-      ["Model", "Random Forest"],
+      ["Detail", "10–30 m"],
+      ["AI Model", "Random Forest"],
       ["Coverage", "Any country"],
     ],
   },
   {
     cap: capability("reviewed-zones"),
     icon: FileCheck2,
-    lead: "Where does a geologist agree?",
+    image: gspImg,
+    imageAlt: "Geologist checking rock samples and maps",
+    lead: "Which spots are worth visiting?",
     points: [
-      "Top-ranked cells checked against geology maps and structure",
-      "Cross-checked with survey records (USGS MRDS, GSP in Pakistan)",
-      "Pass / fail per zone, with a written note for your field team",
+      "Top AI-ranked spots are checked by a geologist against rock maps",
+      "Cross-checked with public geological survey records",
+      "Clear pass/fail decision per spot with practical field notes",
     ],
     spec: [
-      ["Output", "Zone polygons"],
-      ["Format", "KML · GeoTIFF · PDF"],
-      ["Review", "Per zone"],
+      ["Output", "Target zones"],
+      ["Format", "PDF · Google Earth"],
+      ["Review", "By a geologist"],
     ],
   },
 ];
 
-const GROUPS = ["Core", "Data", "Delivery"] as const;
+const GROUPS = ["Core", "Data", "Delivery", "Operations & AI"] as const;
 
 function Platform() {
   return (
     <>
-      <PageIntro label="Platform" title="Prospectivity Screening, then Reviewed Zones.">
-        Two outputs, one workflow. The model narrows a whole licence down to a few zones; a geologist
-        decides which of those are worth a field visit.
+      <PageIntro label="Platform" title="AI satellite scan, then a geologist check.">
+        Two steps, one clear result. Our AI narrows a large mining area down to a few top spots; a
+        real geologist verifies which ones are worth a field visit.
       </PageIntro>
 
-      <section className="mx-auto max-w-7xl space-y-4 px-4 pb-14 sm:px-6">
+      <section className="mx-auto max-w-7xl space-y-5 px-4 pb-14 sm:px-6">
         {CORE.map((p, i) => (
-          <article key={p.cap.id} className="card-outlined grid gap-8 p-6 sm:p-8 lg:grid-cols-[1.2fr_1fr_0.7fr]">
-            <div>
-              <div className="flex items-center gap-3">
-                <span className="grid size-12 place-items-center rounded-[16px] bg-primary-container text-on-primary-container">
-                  <p.icon className="size-6" />
-                </span>
-                <span className="font-mono text-[13px] text-muted-foreground">Output 0{i + 1}</span>
-                <StatusBadge status={p.cap.status} className="ml-auto" />
-              </div>
-              <h2 className="mt-5 type-headline-sm">{p.cap.name}</h2>
-              <p className="mt-2 type-body-lg text-muted-foreground">{p.lead}</p>
-            </div>
-            <ul className="space-y-3 self-center">
-              {p.points.map((pt) => (
-                <li key={pt} className="flex gap-3 type-body-md">
-                  <Check className="mt-0.5 size-4 shrink-0 text-primary" />
-                  {pt}
-                </li>
-              ))}
-            </ul>
-            <dl className="card-filled grid grid-cols-3 gap-2 self-center p-4 lg:grid-cols-1 lg:gap-3">
-              {p.spec.map(([k, v]) => (
-                <div key={k}>
-                  <dt className="type-label-sm uppercase text-muted-foreground">{k}</dt>
-                  <dd className="font-mono text-[14px]">{v}</dd>
+          <article
+            key={p.cap.id}
+            className="overflow-hidden rounded-[24px] border border-outline-variant bg-surface-lowest shadow-elev-1"
+          >
+            <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[1.2fr_1fr_0.7fr]">
+              <div>
+                <div className="relative mb-5 h-36 overflow-hidden rounded-[16px] bg-slate-900">
+                  <img src={p.image} alt={p.imageAlt} loading="lazy" className="size-full object-cover" />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/25 to-transparent"
+                  />
+                  <div className="absolute top-3 right-3 left-3 flex items-center justify-between">
+                    <span className="rounded-full bg-white/90 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-primary">
+                      Output 0{i + 1}
+                    </span>
+                    <StatusBadge status={p.cap.status} />
+                  </div>
                 </div>
-              ))}
-            </dl>
+                <div className="flex items-center gap-3">
+                  <span className="grid size-10 place-items-center rounded-[12px] bg-primary-container text-on-primary-container">
+                    <p.icon className="size-5" />
+                  </span>
+                  <h2 className="type-headline-sm">{p.cap.name}</h2>
+                </div>
+                <p className="mt-2 type-body-lg text-muted-foreground">{p.lead}</p>
+              </div>
+              <ul className="space-y-3 self-center">
+                {p.points.map((pt) => (
+                  <li key={pt} className="flex gap-3 type-body-md">
+                    <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+                    {pt}
+                  </li>
+                ))}
+              </ul>
+              <dl className="card-filled grid grid-cols-3 gap-2 self-center p-4 lg:grid-cols-1 lg:gap-3">
+                {p.spec.map(([k, v]) => (
+                  <div key={k}>
+                    <dt className="type-label-sm uppercase text-muted-foreground">{k}</dt>
+                    <dd className="font-mono text-[14px]">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </article>
         ))}
       </section>
@@ -144,13 +166,21 @@ function Platform() {
 
           <div className="mt-8 flex flex-col gap-3 border-t border-outline-variant pt-6 sm:flex-row sm:items-center">
             <p className="type-body-md text-muted-foreground">
-              Custom Enterprise ERP (weighbridge, fleet telemetry, digital challan) is available on request, priced per site.
+              Every mine has unique workflows. We combine exploration screening with custom post-discovery
+              operations and Mining AI Co-Worker modules scoped per site.
             </p>
-            <Button variant="outline" className="sm:ml-auto" asChild>
-              <Link to="/pricing">
-                See services <ArrowRight />
-              </Link>
-            </Button>
+            <div className="flex flex-wrap gap-3 sm:ml-auto">
+              <Button variant="tonal" asChild>
+                <Link to="/demos">
+                  Explore live demos <ArrowRight />
+                </Link>
+              </Button>
+              <Button variant="outline" asChild>
+                <Link to="/pricing">
+                  See services <ArrowRight />
+                </Link>
+              </Button>
+            </div>
           </div>
         </div>
       </section>

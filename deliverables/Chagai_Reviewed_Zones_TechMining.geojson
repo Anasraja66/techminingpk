@@ -1,0 +1,94 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "title": "TechMining Global \u2014 Chagai Area Audit Sample",
+    "sensor": "Sentinel-2 L2A + ASTER",
+    "model": "RandomForest-Prospectivity-v1"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          64.421,
+          28.983
+        ]
+      },
+      "properties": {
+        "target_id": "CHG-04",
+        "mineral_system": "Porphyry Cu-Au",
+        "swir_ratio_b11_b12": 1.37,
+        "iron_oxide_b4_b2": 1.84,
+        "gossan_b11_b4": 1.42,
+        "prospectivity_rf": 0.86,
+        "zone_status": "Reviewed",
+        "priority": "Priority 1",
+        "geologist_note": "Phyllic-argillic SWIR halo aligned with NW-trending fault zone; field rock-chip traverse recommended."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          64.118,
+          29.104
+        ]
+      },
+      "properties": {
+        "target_id": "CHG-07",
+        "mineral_system": "Porphyry Cu-Au",
+        "swir_ratio_b11_b12": 1.29,
+        "iron_oxide_b4_b2": 1.62,
+        "gossan_b11_b4": 1.31,
+        "prospectivity_rf": 0.79,
+        "zone_status": "Reviewed",
+        "priority": "Priority 2",
+        "geologist_note": "Secondary iron-oxide gossan cap near volcanic-intrusive contact; follow-up alteration mapping."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          64.285,
+          28.892
+        ]
+      },
+      "properties": {
+        "target_id": "CHG-02",
+        "mineral_system": "Porphyry Cu-Au",
+        "swir_ratio_b11_b12": 1.24,
+        "iron_oxide_b4_b2": 1.51,
+        "gossan_b11_b4": 1.22,
+        "prospectivity_rf": 0.74,
+        "zone_status": "Reviewed",
+        "priority": "Priority 3",
+        "geologist_note": "Moderate clay-hydroxyl anomaly along pediment margin; verify alluvial cover thickness."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          64.492,
+          29.068
+        ]
+      },
+      "properties": {
+        "target_id": "CHG-09",
+        "mineral_system": "Porphyry Cu-Au",
+        "swir_ratio_b11_b12": 1.19,
+        "iron_oxide_b4_b2": 1.44,
+        "gossan_b11_b4": 1.16,
+        "prospectivity_rf": 0.68,
+        "zone_status": "Screening",
+        "priority": "Priority 4",
+        "geologist_note": "Subtle ferric-iron enrichment on structural ridge; queued for secondary geologist review."
+      }
+    }
+  ]
+}

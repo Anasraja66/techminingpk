@@ -15,6 +15,9 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
+import gspImg from "@/assets/card-gsp-data.jpg";
+import heroLaptopImg from "@/assets/hero-laptop-map.jpg";
+import partnerApiImg from "@/assets/card-partner-api.jpg";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -27,6 +30,7 @@ import {
 } from "@/components/ui/select";
 import { PageIntro, SectionLabel } from "@/components/site/PageIntro";
 import { StatusBadge } from "@/components/site/StatusBadge";
+import { submitPartnerRequest } from "@/lib/leads.functions";
 
 export const Route = createFileRoute("/partners")({
   head: () => ({
@@ -54,27 +58,33 @@ const TIERS = [
   {
     icon: Database,
     name: "Data Partner",
+    image: partnerApiImg,
+    imageAlt: "GIS map and mineral data API",
     who: "Software companies, consultancies, research institutes",
-    what: "Access reviewed zones and prospectivity scores via REST API (planned — early access for pilot partners).",
-    example: "Pull JSON anomaly data into your own GIS or dashboard",
+    what: "Pull our checked mineral zones and scores directly into your own software or dashboard.",
+    example: "Show TechMining target zones inside your own GIS app",
     cta: "Apply for API Access",
     useCase: "GIS Platform",
   },
   {
     icon: Handshake,
     name: "Channel Partner",
+    image: gspImg,
+    imageAlt: "Geologist reviewing regional mineral maps",
     who: "Mining consultancies, geological firms, regional agents",
-    what: "Resell TechMining Area Audits under your brand in your market. We run the screening and review, you deliver to your clients.",
-    example: "Regional channel partner for Area Audits in your country",
+    what: "Offer TechMining Area Audits to your local clients under your regional relationship.",
+    example: "Local partner delivering Area Audits in your country",
     cta: "Become a Channel Partner",
     useCase: "Consultancy",
   },
   {
     icon: Code2,
     name: "Technology Partner",
+    image: heroLaptopImg,
+    imageAlt: "Exploration mapping platform on laptop",
     who: "Exploration tech companies entering new regions",
-    what: "Use our screening engine and hub data on your platform. In Pakistan we add local survey data and ground knowledge.",
-    example: "Your platform, our prospectivity layer",
+    what: "Use our satellite scan engine and local survey knowledge inside your platform.",
+    example: "Your platform, powered by our mineral data layer",
     cta: "Discuss Technology Partnership",
     useCase: "Exploration Software",
   },
@@ -112,61 +122,100 @@ const SAMPLE_JSON = `{
 function Partners() {
   const [useCase, setUseCase] = useState("");
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   function pickTier(value: string) {
     setUseCase(value);
     document.getElementById("request-access")?.scrollIntoView({ behavior: "smooth" });
   }
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!useCase) {
       toast.error("Please choose your use case.");
       return;
     }
-    setSent(true);
-    toast.success("Request received. We'll be in touch about early access.");
+    const form = new FormData(e.currentTarget);
+    setSubmitting(true);
+    try {
+      const res = await submitPartnerRequest({
+        data: {
+          name: String(form.get("name") || ""),
+          company: String(form.get("company") || ""),
+          use_case: useCase,
+          email: String(form.get("email") || ""),
+        },
+      });
+      if (!res.ok) {
+        toast.error(res.error);
+        return;
+      }
+      setSent(true);
+      toast.success("Request received. We'll be in touch about early access.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
     <>
       <PageIntro
         label="Partners & API Access"
-        title="Build on a global mineral prospectivity layer"
+        title="Partner with us or connect your software."
       >
-        Reviewed zones, prospectivity scores and spectral signatures for concessions in any country —
-        starting with our Pakistan hubs in Chagai, Muslim Bagh, Thar and Swat.
+        Share our checked mineral zones and scores with your clients or pull them directly into
+        your own GIS and mining tools.
       </PageIntro>
 
       {/* Tiers */}
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
-        <div className="grid gap-4 lg:grid-cols-3">
+        <div className="grid gap-5 lg:grid-cols-3">
           {TIERS.map((t, i) => (
-            <article key={t.name} className="card-outlined flex flex-col p-6 sm:p-7">
-              <div className="flex items-center justify-between">
-                <span className="grid size-12 place-items-center rounded-[12px] bg-primary-container text-on-primary-container">
-                  <t.icon className="size-6" />
-                </span>
-                <span className="font-mono text-[13px] text-muted-foreground">0{i + 1}</span>
+            <article
+              key={t.name}
+              className="group flex flex-col overflow-hidden rounded-[24px] border border-outline-variant bg-surface-lowest shadow-elev-1 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-elev-2"
+            >
+              <div className="relative h-44 overflow-hidden bg-slate-900">
+                <img
+                  src={t.image}
+                  alt={t.imageAlt}
+                  loading="lazy"
+                  className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-sky-950/20"
+                />
+                <div className="absolute top-4 right-4 left-4 flex items-center justify-between">
+                  <span className="grid size-10 place-items-center rounded-[12px] bg-white/90 text-primary shadow-elev-1 backdrop-blur-sm">
+                    <t.icon className="size-5" />
+                  </span>
+                  <span className="rounded-full bg-primary-container/95 px-3 py-1 font-mono text-[12px] font-semibold text-on-primary-container">
+                    0{i + 1}
+                  </span>
+                </div>
+                <h2 className="absolute right-5 bottom-4 left-5 type-headline-sm text-white">{t.name}</h2>
               </div>
-              <h2 className="mt-5 type-headline-sm">{t.name}</h2>
-              <dl className="mt-4 flex-1 space-y-4">
-                <div>
-                  <dt className="type-label-sm uppercase text-muted-foreground">Who</dt>
-                  <dd className="mt-1 type-body-md">{t.who}</dd>
-                </div>
-                <div>
-                  <dt className="type-label-sm uppercase text-muted-foreground">What</dt>
-                  <dd className="mt-1 type-body-md text-muted-foreground">{t.what}</dd>
-                </div>
-                <div className="rounded-[12px] bg-surface-low p-3">
-                  <dt className="sr-only">Example</dt>
-                  <dd className="type-body-md italic text-foreground">“{t.example}”</dd>
-                </div>
-              </dl>
-              <Button className="mt-6 justify-between" variant="tonal" onClick={() => pickTier(t.useCase)}>
-                {t.cta} <ArrowRight />
-              </Button>
+
+              <div className="flex flex-1 flex-col p-6">
+                <dl className="flex-1 space-y-4">
+                  <div>
+                    <dt className="type-label-sm uppercase text-muted-foreground">Who</dt>
+                    <dd className="mt-1 type-body-md">{t.who}</dd>
+                  </div>
+                  <div>
+                    <dt className="type-label-sm uppercase text-muted-foreground">What</dt>
+                    <dd className="mt-1 type-body-md text-muted-foreground">{t.what}</dd>
+                  </div>
+                  <div className="rounded-[12px] bg-surface-low p-3">
+                    <dt className="sr-only">Example</dt>
+                    <dd className="type-body-md italic text-foreground">“{t.example}”</dd>
+                  </div>
+                </dl>
+                <Button className="mt-6 justify-between" variant="tonal" onClick={() => pickTier(t.useCase)}>
+                  {t.cta} <ArrowRight />
+                </Button>
+              </div>
             </article>
           ))}
         </div>
@@ -241,6 +290,12 @@ function Partners() {
               pilot partners.
             </p>
             <p className="mt-6 type-body-md text-muted-foreground">
+              Direct partner desk:{" "}
+              <a href="mailto:partner@techminingglobal.com" className="text-primary hover:underline">
+                partner@techminingglobal.com
+              </a>
+            </p>
+            <p className="mt-2 type-body-md text-muted-foreground">
               Looking for pricing?{" "}
               <Link to="/pricing" className="text-primary hover:underline">
                 See the Mineral Intelligence Pilot →
@@ -292,8 +347,8 @@ function Partners() {
                   <Input id="p-email" name="email" type="email" required autoComplete="email" />
                 </div>
                 <div className="pt-2 sm:col-span-2">
-                  <Button type="submit" size="lg">
-                    Request API Access
+                  <Button type="submit" size="lg" disabled={submitting}>
+                    {submitting ? "Submitting..." : "Request API Access"}
                   </Button>
                 </div>
               </form>

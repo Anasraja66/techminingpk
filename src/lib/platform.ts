@@ -5,6 +5,11 @@ export const BRAND = {
   name: "TechMining Global",
   domain: "techminingglobal.com",
   launchRegion: "Pakistan",
+  infoEmail: "info@techminingglobal.com",
+  partnerEmail: "partner@techminingglobal.com",
+  phone: "+44 7337 602625",
+  phoneHref: "tel:+447337602625",
+  address: "Liverpool, United Kingdom",
 } as const;
 
 export const STATUSES = ["Live", "Planned"] as const;
@@ -14,7 +19,7 @@ export type Capability = {
   id: string;
   name: string;
   status: Status;
-  group: "Core" | "Data" | "Delivery";
+  group: "Core" | "Data" | "Delivery" | "Operations & AI";
   body: string;
 };
 
@@ -80,8 +85,36 @@ export const CAPABILITIES: Capability[] = [
     id: "blending",
     name: "Ore blending & grade control",
     status: "Planned",
-    group: "Delivery",
+    group: "Operations & AI",
     body: "Stockpile grade tracking and blend ratios to hit buyer specifications for chromite, copper and barite.",
+  },
+  {
+    id: "weighbridge",
+    name: "Smart weighbridge & fleet telemetry",
+    status: "Planned",
+    group: "Operations & AI",
+    body: "Digital e-Bilti dispatch slips, pit-to-port tonnage reconciliation, and diesel/fleet anomaly alerts tailored to your site.",
+  },
+  {
+    id: "mdm-coworker",
+    name: "Mining AI Co-Worker & master data",
+    status: "Planned",
+    group: "Operations & AI",
+    body: "Connect equipment golden records, spare-parts catalogues, manuals, and maintenance history into one traceable assistant.",
+  },
+  {
+    id: "engineering-ai",
+    name: "2D P&ID & 3D engineering intelligence",
+    status: "Planned",
+    group: "Operations & AI",
+    body: "Extract equipment tags, BOMs, and revision changes from engineering drawings and CAD models with human approval workflows.",
+  },
+  {
+    id: "esg-hse",
+    name: "Procurement, asset & ESG/HSE intelligence",
+    status: "Planned",
+    group: "Operations & AI",
+    body: "Compare supplier quotations, link maintenance work orders to assets, and organize compliance, water, and safety evidence.",
   },
 ];
 

@@ -1,6 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BookOpen, BrainCircuit, Microscope, Trees } from "lucide-react";
 
+import heroLaptopImg from "@/assets/hero-laptop-map.jpg";
+import hubChagaiImg from "@/assets/hub-chagai.jpg";
+import hubMuslimBaghImg from "@/assets/hub-muslim-bagh.jpg";
+import satelliteImg from "@/assets/card-satellite.jpg";
 import { CtaBand } from "@/components/site/CtaBand";
 import { PageIntro } from "@/components/site/PageIntro";
 import { DataSourcesStrip } from "@/components/site/SiteFooter";
@@ -30,57 +34,83 @@ const PAPERS = [
   {
     icon: BookOpen,
     source: "USGS",
-    title: "Chagai belt porphyry copper assessments",
-    body: "Regional porphyry Cu-Au models for the Chagai magmatic arc. We use them to calibrate alteration-zone priors around Reko Diq and Saindak.",
-    applies: "Chagai hub screening",
+    title: "Chagai copper-gold belt studies",
+    body: "Official US Geological Survey studies of the Chagai region. We use them to calibrate our satellite scans around Reko Diq and Saindak.",
+    applies: "Chagai hub scanning",
+    image: hubChagaiImg,
+    imageAlt: "Satellite terrain over Chagai copper-gold belt",
   },
   {
     icon: Microscope,
     source: "MDPI · Remote Sensing",
-    title: "Multispectral mapping of the Lasbela ophiolites",
-    body: "Band-ratio and spectral-angle methods for discriminating serpentinite and chromite-hosting units — the basis of our chromite targeting layer.",
-    applies: "Muslim Bagh hub screening",
+    title: "Satellite mapping of Balochistan chromite",
+    body: "Published satellite color-ratio methods for separating chromite-rich rock from surrounding terrain — the basis of our chromite targeting.",
+    applies: "Muslim Bagh hub scanning",
+    image: hubMuslimBaghImg,
+    imageAlt: "Satellite view over Muslim Bagh chromite belt",
   },
   {
     icon: Trees,
     source: "Ore Geology Reviews · 2015",
-    title: "Machine learning for mineral prospectivity",
-    body: "Rodriguez-Galiano et al. compare random forest, neural networks, regression trees and SVMs for prospectivity mapping — the benchmark behind our choice of Random Forest.",
-    applies: "Prospectivity Screening (Live)",
+    title: "Machine learning for mineral targeting",
+    body: "Published research comparing AI models for mineral mapping — showing why Random Forest gives the most reliable results with limited field data.",
+    applies: "Satellite Mineral Scan (Live)",
+    image: heroLaptopImg,
+    imageAlt: "Ranked mineral target map on laptop",
   },
   {
     icon: BrainCircuit,
     source: "NASA · IBM · Jülich · 2024",
-    title: "Prithvi-EO-2.0 foundation model",
-    body: "An open geospatial foundation model pretrained on 4.2M Harmonized Landsat Sentinel-2 time series. We are fine-tuning it to add learned features to our model.",
-    applies: "Foundation-model features (Planned)",
+    title: "Prithvi-EO-2.0 satellite AI model",
+    body: "An open NASA-IBM satellite AI model trained on global Earth imagery. We are testing it to make our future mineral scans even sharper.",
+    applies: "Next-gen AI features (Planned)",
+    image: satelliteImg,
+    imageAlt: "Earth seen from orbit",
   },
 ];
 
 function Research() {
   return (
     <>
-      <PageIntro label="Research" title="Built on published geology, not guesswork.">
-        Every model we ship is benchmarked against published work — global methods, tested first
-        on our Pakistan hubs. These are the foundations our team returns to.
+      <PageIntro label="Research" title="Built on proven science, not guesswork.">
+        Every method we use is backed by published geological research and tested on real mining belts in Pakistan.
       </PageIntro>
 
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
-        <div className="grid gap-3 md:grid-cols-2">
+        <div className="grid gap-5 md:grid-cols-2">
           {PAPERS.map((p) => (
-            <article key={p.title} className="card-outlined flex flex-col p-6">
-              <div className="flex items-center gap-3">
-                <span className="grid size-10 place-items-center rounded-full bg-secondary text-secondary-foreground">
-                  <p.icon className="size-5" />
-                </span>
-                <span className="type-label-lg text-primary">{p.source}</span>
+            <article
+              key={p.title}
+              className="group flex flex-col overflow-hidden rounded-[24px] border border-outline-variant bg-surface-lowest shadow-elev-1 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-elev-2"
+            >
+              <div className="relative h-44 overflow-hidden bg-slate-900">
+                <img
+                  src={p.image}
+                  alt={p.imageAlt}
+                  loading="lazy"
+                  className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-sky-950/20"
+                />
+                <div className="absolute top-4 right-4 left-4 flex items-center justify-between">
+                  <span className="grid size-10 place-items-center rounded-[12px] bg-white/90 text-primary shadow-elev-1 backdrop-blur-sm">
+                    <p.icon className="size-5" />
+                  </span>
+                  <span className="rounded-full bg-primary-container/95 px-3 py-1 type-label-sm font-semibold text-on-primary-container">
+                    {p.source}
+                  </span>
+                </div>
+                <h2 className="absolute right-5 bottom-4 left-5 type-title-lg text-white">{p.title}</h2>
               </div>
-              <h2 className="mt-5 type-title-lg">{p.title}</h2>
-              <p className="mt-3 flex-1 type-body-md text-muted-foreground">{p.body}</p>
-              <p className="mt-6 border-t border-outline-variant pt-4 type-label-lg">
-                <span className="text-muted-foreground">Used in · </span>
-                {p.applies}
-              </p>
+              <div className="flex flex-1 flex-col p-6">
+                <p className="flex-1 type-body-md text-muted-foreground">{p.body}</p>
+                <p className="mt-5 border-t border-outline-variant pt-4 type-label-lg">
+                  <span className="text-muted-foreground">Used in · </span>
+                  {p.applies}
+                </p>
+              </div>
             </article>
           ))}
         </div>

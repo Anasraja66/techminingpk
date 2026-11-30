@@ -1,8 +1,8 @@
 // Regional hubs — Pakistan is TechMining Global's launch region. Every figure carries a public source.
-import chagaiImg from "@/assets/hub-chagai.jpg.asset.json";
-import muslimBaghImg from "@/assets/hub-muslim-bagh.jpg.asset.json";
-import swatImg from "@/assets/hub-swat.jpg.asset.json";
-import tharImg from "@/assets/hub-thar.jpg.asset.json";
+import chagaiImg from "@/assets/hub-chagai.jpg";
+import muslimBaghImg from "@/assets/hub-muslim-bagh.jpg";
+import swatImg from "@/assets/hub-swat.jpg";
+import tharImg from "@/assets/hub-thar.jpg";
 import type { Status } from "@/lib/platform";
 
 export type Source = { label: string; url: string };
@@ -43,7 +43,7 @@ export const HUBS: Hub[] = [
     geology:
       "Tethyan porphyry belt of Eocene–Miocene intrusions. Phyllic (sericite) and argillic (clay) alteration around the intrusions is the main satellite target.",
     bbox: [60.6, 27.95, 65.0, 30.35],
-    image: chagaiImg.url,
+    image: chagaiImg,
     screening: "Live",
     reviewedZones: "Live",
     facts: [
@@ -77,7 +77,7 @@ export const HUBS: Hub[] = [
     geology:
       "Obducted Cretaceous ophiolite in the Zhob valley. Chromite pods sit in serpentinised dunite and harzburgite, which have distinct Mg-OH absorption.",
     bbox: [67.03, 30.42, 68.63, 31.28],
-    image: muslimBaghImg.url,
+    image: muslimBaghImg,
     screening: "Live",
     reviewedZones: "Live",
     facts: [
@@ -116,7 +116,7 @@ export const HUBS: Hub[] = [
     geology:
       "Paleocene Bara Formation lignite under 114–203 m of dune sand and alluvium, with no rock exposure. Nagarparkar's Precambrian granites are the only outcrop in the area.",
     bbox: [69.45, 24.16, 71.35, 25.24],
-    image: tharImg.url,
+    image: tharImg,
     screening: "Planned",
     reviewedZones: "Planned",
     note: "Satellite spectra cannot see coal buried 100+ m deep. Thar screening will focus on the Nagarparkar outcrop (kaolin, granite) and surface mapping around the coal blocks.",
@@ -146,7 +146,7 @@ export const HUBS: Hub[] = [
     geology:
       "Mingora ophiolitic mélange of the Indus Suture Zone. Serpentinised ultramafics altered to magnesite-talc-quartz rock host emerald, Cr-tourmaline and fuchsite.",
     bbox: [71.7, 34.5, 73.1, 35.22],
-    image: swatImg.url,
+    image: swatImg,
     screening: "Live",
     reviewedZones: "Planned",
     note: "Forest and terrace farming cover parts of the valley; screening masks vegetation and works on exposed slopes.",

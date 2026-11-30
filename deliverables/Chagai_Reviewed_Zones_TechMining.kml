@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+  <name>TechMining Global — Chagai Area Audit Sample</name>
+  <Placemark>
+    <name>CHG-04 (0.86)</name>
+    <description>System: Porphyry Cu-Au | RF Score: 0.86 | SWIR B11/B12: 1.37 | Status: Reviewed
+Note: Phyllic-argillic SWIR halo aligned with NW-trending fault zone; field rock-chip traverse recommended.</description>
+    <Point>
+      <coordinates>64.421,28.983,0</coordinates>
+    </Point>
+  </Placemark>
+  <Placemark>
+    <name>CHG-07 (0.79)</name>
+    <description>System: Porphyry Cu-Au | RF Score: 0.79 | SWIR B11/B12: 1.29 | Status: Reviewed
+Note: Secondary iron-oxide gossan cap near volcanic-intrusive contact; follow-up alteration mapping.</description>
+    <Point>
+      <coordinates>64.118,29.104,0</coordinates>
+    </Point>
+  </Placemark>
+  <Placemark>
+    <name>CHG-02 (0.74)</name>
+    <description>System: Porphyry Cu-Au | RF Score: 0.74 | SWIR B11/B12: 1.24 | Status: Reviewed
+Note: Moderate clay-hydroxyl anomaly along pediment margin; verify alluvial cover thickness.</description>
+    <Point>
+      <coordinates>64.285,28.892,0</coordinates>
+    </Point>
+  </Placemark>
+  <Placemark>
+    <name>CHG-09 (0.68)</name>
+    <description>System: Porphyry Cu-Au | RF Score: 0.68 | SWIR B11/B12: 1.19 | Status: Screening
+Note: Subtle ferric-iron enrichment on structural ridge; queued for secondary geologist review.</description>
+    <Point>
+      <coordinates>64.492,29.068,0</coordinates>
+    </Point>
+  </Placemark>
+</Document>
+</kml>

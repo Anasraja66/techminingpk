@@ -29,19 +29,19 @@ export const Route = createFileRoute("/deep-tech")({
 });
 
 const PIPELINE: { icon: typeof Orbit; title: string; body: string; status: Status }[] = [
-  { icon: Orbit, title: "Acquire", body: "Cloud-free Sentinel-2 and ASTER scenes are pulled for your area polygon.", status: "Live" },
-  { icon: Waves, title: "Extract", body: "SWIR band ratios and spectral indices for clay, sericite, iron oxide and Mg-OH minerals, plus terrain and structure.", status: "Live" },
-  { icon: BrainCircuit, title: "Embed", body: "Prithvi-EO-2.0 turns multi-date imagery into learned features the model can use.", status: "Planned" },
-  { icon: Trees, title: "Score", body: "A Random Forest trained on known occurrences gives every cell a 0–1 prospectivity score.", status: "Live" },
-  { icon: FileCheck2, title: "Review", body: "A geologist checks the top cells. Passing cells become Reviewed Zones.", status: "Live" },
+  { icon: Orbit, title: "Collect", body: "Fresh, cloud-free satellite images are gathered for your mining area.", status: "Live" },
+  { icon: Waves, title: "Analyze", body: "We measure rock and soil color patterns linked to clay, iron, and copper-bearing minerals.", status: "Live" },
+  { icon: BrainCircuit, title: "Deep Features", body: "Next-gen NASA-IBM satellite AI extracts deeper land patterns over time.", status: "Planned" },
+  { icon: Trees, title: "Score", body: "Our AI compares your ground with known mines and scores every spot from 0 to 1.", status: "Live" },
+  { icon: FileCheck2, title: "Verify", body: "A real geologist checks the top spots before anything is sent to your team.", status: "Live" },
 ];
 
 function Technology() {
   return (
     <>
-      <PageIntro label="Technology" title="Open satellite data, an explainable model, a human check.">
-        We use a Random Forest because it works with the few labelled sites most belts have and
-        shows which inputs drove each score. The NASA-IBM Prithvi foundation model is next.
+      <PageIntro label="Technology" title="Open satellite data, clear AI scoring, and a human check.">
+        We use an explainable AI model because it works well even with limited local mine data and
+        shows clearly why each spot was picked.
       </PageIntro>
 
       <section className="mx-auto max-w-7xl px-4 pb-14 sm:px-6">

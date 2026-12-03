@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { CheckCircle2, Clock, Mail, MapPin, Phone } from "lucide-react";
+import { CheckCircle2, Clock, Lock, Mail, MapPin, Phone } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -145,6 +145,7 @@ function Contact() {
             { icon: Phone, title: "Phone / WhatsApp", body: BRAND.phone, href: BRAND.phoneHref },
             { icon: MapPin, title: "Office", body: BRAND.address },
             { icon: Clock, title: "Response time", body: "Within one working day · Any country" },
+            { icon: Lock, title: "Data privacy", body: "On-premises option — your data never trains public AI" },
           ].map((i) => (
             <div key={i.title} className="card-filled flex items-start gap-4 p-5">
               <span className="grid size-10 shrink-0 place-items-center rounded-full bg-primary-container text-on-primary-container">

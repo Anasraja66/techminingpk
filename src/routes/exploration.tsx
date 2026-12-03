@@ -79,7 +79,7 @@ const MODULES: VisualFeatureItem[] = [
     points: [
       "Executive PDF report with ranked maps and notes",
       "Google Earth file (KML) for instant 3D viewing",
-      "GIS-ready GeoTIFF & GeoJSON layers for your technical team",
+      "Turn old scanned paper maps into clean digital GIS files",
     ],
   },
   {

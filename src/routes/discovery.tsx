@@ -4,13 +4,17 @@ import {
   ArrowRight,
   ClipboardList,
   Compass,
+  FileSpreadsheet,
   FlaskConical,
   Hammer,
   MapPin,
+  Smartphone,
 } from "lucide-react";
 
 import gspImg from "@/assets/card-gsp-data.jpg";
 import hubMuslimBaghImg from "@/assets/hub-muslim-bagh.jpg";
+import mapDigitizerImg from "@/assets/map-digitizer.jpg";
+import mobileFieldImg from "@/assets/mobile-field-app.jpg";
 import oreGradeImg from "@/assets/card-ore-grade.jpg";
 import partnerApiImg from "@/assets/card-partner-api.jpg";
 import { Button } from "@/components/ui/button";
@@ -92,6 +96,32 @@ const MODULES: VisualFeatureItem[] = [
       "Sample IDs, depth intervals, and chain-of-custody dates",
       "Lab test values (Cu, Au, Cr2O3) with quality flags",
       "Side-by-side map of drill holes and lab results",
+    ],
+  },
+  {
+    icon: Smartphone,
+    num: "05",
+    title: "Mobile Field App (Replaces Heavy Tools)",
+    summary: "Replace separate GPS devices, compasses, and slope tools with one simple phone or tablet app.",
+    image: mobileFieldImg,
+    imageAlt: "Geologist outdoors holding a tablet running the TechMining mobile field app with GPS, compass, and slope readings",
+    points: [
+      "Built-in GPS, digital compass, and slope angle (clinometer)",
+      "Works offline in remote mountains on Android & tablets",
+      "Syncs field readings and rock photos straight to your dashboard",
+    ],
+  },
+  {
+    icon: FileSpreadsheet,
+    num: "06",
+    title: "Old Paper Maps to Digital GIS",
+    summary: "Convert 40–80 year old scanned paper geological maps into clean digital layers without manual tracing.",
+    image: mapDigitizerImg,
+    imageAlt: "Old paper geological contour map beside a laptop showing clean digitized sky-blue vector lines",
+    points: [
+      "Turns scanned paper maps into editable GIS & Google Earth files",
+      "Saves weeks of manual line-drawing by staff",
+      "Keeps your historic maps private on your own server",
     ],
   },
 ];

@@ -305,6 +305,19 @@ function PostDiscovery() {
       {/* How a Custom Pilot Works */}
       <section className="bg-surface-low py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="mb-10 flex flex-col gap-4 rounded-[24px] border border-primary/30 bg-primary-container/45 p-6 sm:flex-row sm:items-center">
+            <span className="grid size-12 shrink-0 place-items-center rounded-[14px] bg-primary text-primary-foreground">
+              <ShieldCheck className="size-6" />
+            </span>
+            <div>
+              <p className="type-title-lg text-foreground">100% Private · Can Run on Your Own Server</p>
+              <p className="mt-1 type-body-md text-muted-foreground">
+                Your maps, drill logs, and plant records stay inside your organization. We can deploy
+                on-premises on your own server — your data is never used to train public AI models.
+              </p>
+            </div>
+          </div>
+
           <SectionLabel>Custom Implementation</SectionLabel>
           <h2 className="mt-3 type-headline-lg">Built around your mine, not a rigid template.</h2>
           <div className="mt-8 grid gap-5 md:grid-cols-3">

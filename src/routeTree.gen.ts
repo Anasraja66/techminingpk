@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdvisorRouteImport } from './routes/advisor'
+import { Route as CaseStudyRouteImport } from './routes/case-study'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as DeepTechRouteImport } from './routes/deep-tech'
@@ -21,8 +22,11 @@ import { Route as MineralsRouteImport } from './routes/minerals'
 import { Route as PartnersRouteImport } from './routes/partners'
 import { Route as PostDiscoveryRouteImport } from './routes/post-discovery'
 import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResearchRouteImport } from './routes/research'
 import { Route as SolutionsRouteImport } from './routes/solutions'
+import { Route as TeamRouteImport } from './routes/team'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as HubsIndexRouteImport } from './routes/hubs.index'
 import { Route as HubsSlugRouteImport } from './routes/hubs.$slug'
 
@@ -34,6 +38,11 @@ const IndexRoute = IndexRouteImport.update({
 const AdvisorRoute = AdvisorRouteImport.update({
   id: '/advisor',
   path: '/advisor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CaseStudyRoute = CaseStudyRouteImport.update({
+  id: '/case-study',
+  path: '/case-study',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -86,6 +95,11 @@ const PricingRoute = PricingRouteImport.update({
   path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResearchRoute = ResearchRouteImport.update({
   id: '/research',
   path: '/research',
@@ -94,6 +108,16 @@ const ResearchRoute = ResearchRouteImport.update({
 const SolutionsRoute = SolutionsRouteImport.update({
   id: '/solutions',
   path: '/solutions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeamRoute = TeamRouteImport.update({
+  id: '/team',
+  path: '/team',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HubsIndexRoute = HubsIndexRouteImport.update({
@@ -110,6 +134,7 @@ const HubsSlugRoute = HubsSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/advisor': typeof AdvisorRoute
+  '/case-study': typeof CaseStudyRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
   '/deep-tech': typeof DeepTechRoute
@@ -120,14 +145,18 @@ export interface FileRoutesByFullPath {
   '/partners': typeof PartnersRoute
   '/post-discovery': typeof PostDiscoveryRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
   '/research': typeof ResearchRoute
   '/solutions': typeof SolutionsRoute
+  '/team': typeof TeamRoute
+  '/terms': typeof TermsRoute
   '/hubs/$slug': typeof HubsSlugRoute
   '/hubs/': typeof HubsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/advisor': typeof AdvisorRoute
+  '/case-study': typeof CaseStudyRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
   '/deep-tech': typeof DeepTechRoute
@@ -138,8 +167,11 @@ export interface FileRoutesByTo {
   '/partners': typeof PartnersRoute
   '/post-discovery': typeof PostDiscoveryRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
   '/research': typeof ResearchRoute
   '/solutions': typeof SolutionsRoute
+  '/team': typeof TeamRoute
+  '/terms': typeof TermsRoute
   '/hubs/$slug': typeof HubsSlugRoute
   '/hubs': typeof HubsIndexRoute
 }
@@ -147,6 +179,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/advisor': typeof AdvisorRoute
+  '/case-study': typeof CaseStudyRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
   '/deep-tech': typeof DeepTechRoute
@@ -157,8 +190,11 @@ export interface FileRoutesById {
   '/partners': typeof PartnersRoute
   '/post-discovery': typeof PostDiscoveryRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
   '/research': typeof ResearchRoute
   '/solutions': typeof SolutionsRoute
+  '/team': typeof TeamRoute
+  '/terms': typeof TermsRoute
   '/hubs/$slug': typeof HubsSlugRoute
   '/hubs/': typeof HubsIndexRoute
 }
@@ -167,6 +203,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/advisor'
+    | '/case-study'
     | '/contact'
     | '/dashboard'
     | '/deep-tech'
@@ -177,14 +214,18 @@ export interface FileRouteTypes {
     | '/partners'
     | '/post-discovery'
     | '/pricing'
+    | '/privacy'
     | '/research'
     | '/solutions'
+    | '/team'
+    | '/terms'
     | '/hubs/$slug'
     | '/hubs/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/advisor'
+    | '/case-study'
     | '/contact'
     | '/dashboard'
     | '/deep-tech'
@@ -195,14 +236,18 @@ export interface FileRouteTypes {
     | '/partners'
     | '/post-discovery'
     | '/pricing'
+    | '/privacy'
     | '/research'
     | '/solutions'
+    | '/team'
+    | '/terms'
     | '/hubs/$slug'
     | '/hubs'
   id:
     | '__root__'
     | '/'
     | '/advisor'
+    | '/case-study'
     | '/contact'
     | '/dashboard'
     | '/deep-tech'
@@ -213,8 +258,11 @@ export interface FileRouteTypes {
     | '/partners'
     | '/post-discovery'
     | '/pricing'
+    | '/privacy'
     | '/research'
     | '/solutions'
+    | '/team'
+    | '/terms'
     | '/hubs/$slug'
     | '/hubs/'
   fileRoutesById: FileRoutesById
@@ -222,6 +270,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdvisorRoute: typeof AdvisorRoute
+  CaseStudyRoute: typeof CaseStudyRoute
   ContactRoute: typeof ContactRoute
   DashboardRoute: typeof DashboardRoute
   DeepTechRoute: typeof DeepTechRoute
@@ -232,8 +281,11 @@ export interface RootRouteChildren {
   PartnersRoute: typeof PartnersRoute
   PostDiscoveryRoute: typeof PostDiscoveryRoute
   PricingRoute: typeof PricingRoute
+  PrivacyRoute: typeof PrivacyRoute
   ResearchRoute: typeof ResearchRoute
   SolutionsRoute: typeof SolutionsRoute
+  TeamRoute: typeof TeamRoute
+  TermsRoute: typeof TermsRoute
   HubsSlugRoute: typeof HubsSlugRoute
   HubsIndexRoute: typeof HubsIndexRoute
 }
@@ -252,6 +304,13 @@ declare module '@tanstack/react-router' {
       path: '/advisor'
       fullPath: '/advisor'
       preLoaderRoute: typeof AdvisorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/case-study': {
+      id: '/case-study'
+      path: '/case-study'
+      fullPath: '/case-study'
+      preLoaderRoute: typeof CaseStudyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -324,6 +383,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/research': {
       id: '/research'
       path: '/research'
@@ -336,6 +402,20 @@ declare module '@tanstack/react-router' {
       path: '/solutions'
       fullPath: '/solutions'
       preLoaderRoute: typeof SolutionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/team': {
+      id: '/team'
+      path: '/team'
+      fullPath: '/team'
+      preLoaderRoute: typeof TeamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/hubs/': {
@@ -358,6 +438,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdvisorRoute: AdvisorRoute,
+  CaseStudyRoute: CaseStudyRoute,
   ContactRoute: ContactRoute,
   DashboardRoute: DashboardRoute,
   DeepTechRoute: DeepTechRoute,
@@ -368,8 +449,11 @@ const rootRouteChildren: RootRouteChildren = {
   PartnersRoute: PartnersRoute,
   PostDiscoveryRoute: PostDiscoveryRoute,
   PricingRoute: PricingRoute,
+  PrivacyRoute: PrivacyRoute,
   ResearchRoute: ResearchRoute,
   SolutionsRoute: SolutionsRoute,
+  TeamRoute: TeamRoute,
+  TermsRoute: TermsRoute,
   HubsSlugRoute: HubsSlugRoute,
   HubsIndexRoute: HubsIndexRoute,
 }

@@ -14,10 +14,10 @@ export function PageIntro({
   children?: ReactNode;
 }) {
   return (
-    <section className="mx-auto max-w-7xl px-4 pt-14 pb-10 sm:px-6 md:pt-20">
+    <section className="mx-auto max-w-7xl px-4 pt-7 pb-8 sm:px-6 md:pt-10">
       <SectionLabel>{label}</SectionLabel>
-      <h1 className="mt-3 max-w-3xl type-display-md text-foreground">{title}</h1>
-      {children && <p className="mt-5 max-w-2xl type-body-lg text-muted-foreground">{children}</p>}
+      <h1 className="mt-2.5 max-w-3xl type-display-md text-foreground">{title}</h1>
+      {children && <p className="mt-4 max-w-2xl type-body-lg text-muted-foreground">{children}</p>}
     </section>
   );
 }

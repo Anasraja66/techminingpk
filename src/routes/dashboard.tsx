@@ -288,7 +288,33 @@ function ClientDashboard() {
                 </div>
               </div>
 
-              <div className="mt-5 overflow-x-auto rounded-[16px] border border-outline-variant">
+              {/* Mobile stacked cards */}
+              <div className="mt-5 grid gap-3 md:hidden">
+                {anomalies.map((f) => (
+                  <div
+                    key={f.properties.target_id}
+                    className="rounded-[16px] border border-outline-variant bg-surface-low p-4"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-sm font-semibold text-primary">
+                        {f.properties.target_id}
+                      </span>
+                      <span className="rounded-full bg-primary-container px-2.5 py-0.5 font-mono text-xs font-semibold text-on-primary-container">
+                        {Math.round(f.properties.prospectivity_rf * 100)}% Match
+                      </span>
+                    </div>
+                    <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+                      <span className="capitalize text-foreground">{f.properties.aoi}</span>
+                      <span className="font-mono">
+                        {f.geometry.coordinates[0].toFixed(3)}°E, {f.geometry.coordinates[1].toFixed(3)}°N
+                      </span>
+                    </div>
+                    <p className="mt-2 text-xs text-muted-foreground">{f.properties.geologist_note}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-5 hidden overflow-x-auto rounded-[16px] border border-outline-variant md:block">
                 <table className="w-full text-left text-[13px]">
                   <thead className="border-b border-outline-variant bg-surface-low text-muted-foreground">
                     <tr>
@@ -302,14 +328,14 @@ function ClientDashboard() {
                   <tbody className="divide-y divide-outline-variant">
                     {anomalies.map((f) => (
                       <tr key={f.properties.target_id}>
-                        <td className="px-4 py-3 font-mono font-semibold text-primary">
+                        <td className="whitespace-nowrap px-4 py-3 font-mono font-semibold text-primary">
                           {f.properties.target_id}
                         </td>
                         <td className="px-4 py-3 capitalize">{f.properties.aoi}</td>
-                        <td className="px-4 py-3 font-mono text-muted-foreground">
+                        <td className="whitespace-nowrap px-4 py-3 font-mono text-muted-foreground">
                           {f.geometry.coordinates[0].toFixed(3)}°E, {f.geometry.coordinates[1].toFixed(3)}°N
                         </td>
-                        <td className="px-4 py-3 font-mono font-semibold text-primary">
+                        <td className="whitespace-nowrap px-4 py-3 font-mono font-semibold text-primary">
                           {Math.round(f.properties.prospectivity_rf * 100)}%
                         </td>
                         <td className="px-4 py-3 text-muted-foreground">{f.properties.geologist_note}</td>
@@ -347,7 +373,32 @@ function ClientDashboard() {
                 <StatusBadge status="Planned" />
               </div>
 
-              <div className="mt-5 overflow-x-auto rounded-[16px] border border-outline-variant">
+              {/* Mobile stacked cards */}
+              <div className="mt-5 grid gap-3 md:hidden">
+                {holes.map((h) => (
+                  <div
+                    key={h.hole_id}
+                    className="rounded-[16px] border border-outline-variant bg-surface-low p-4"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-sm font-semibold text-primary">{h.hole_id}</span>
+                      <span className="rounded-full bg-primary-container px-2.5 py-0.5 type-label-sm text-on-primary-container">
+                        {h.qa_status}
+                      </span>
+                    </div>
+                    <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+                      <span className="inline-flex items-center gap-1 text-foreground">
+                        <MapPin className="size-3.5 text-primary" /> {h.hub}
+                      </span>
+                      <span className="font-mono">{h.depth_m} m</span>
+                      <span className="font-mono">{h.sample_id}</span>
+                    </div>
+                    <p className="mt-2 text-xs font-medium text-foreground">{h.assay_result}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-5 hidden overflow-x-auto rounded-[16px] border border-outline-variant md:block">
                 <table className="w-full text-left text-[13px]">
                   <thead className="border-b border-outline-variant bg-surface-low text-muted-foreground">
                     <tr>
@@ -362,16 +413,16 @@ function ClientDashboard() {
                   <tbody className="divide-y divide-outline-variant">
                     {holes.map((h) => (
                       <tr key={h.hole_id}>
-                        <td className="px-4 py-3 font-mono font-semibold text-primary">{h.hole_id}</td>
+                        <td className="whitespace-nowrap px-4 py-3 font-mono font-semibold text-primary">{h.hole_id}</td>
                         <td className="px-4 py-3">
-                          <span className="inline-flex items-center gap-1 text-muted-foreground">
+                          <span className="inline-flex items-center gap-1 whitespace-nowrap text-muted-foreground">
                             <MapPin className="size-3.5 text-primary" /> {h.hub}
                           </span>
                         </td>
-                        <td className="px-4 py-3 font-mono">{h.depth_m} m</td>
-                        <td className="px-4 py-3 font-mono text-muted-foreground">{h.sample_id}</td>
+                        <td className="whitespace-nowrap px-4 py-3 font-mono">{h.depth_m} m</td>
+                        <td className="whitespace-nowrap px-4 py-3 font-mono text-muted-foreground">{h.sample_id}</td>
                         <td className="px-4 py-3 font-medium">{h.assay_result}</td>
-                        <td className="px-4 py-3">
+                        <td className="whitespace-nowrap px-4 py-3">
                           <span className="rounded-full bg-primary-container px-2.5 py-0.5 type-label-sm text-on-primary-container">
                             {h.qa_status}
                           </span>

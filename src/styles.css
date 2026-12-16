@@ -176,23 +176,24 @@
 
 /* ---------- MD3 type scale ---------- */
 @utility type-display-lg {
-  font-size: clamp(2.5rem, 5.2vw, 3.5625rem);
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-  font-weight: 450;
-  font-variation-settings: "wdth" 92;
-}
-@utility type-display-md {
-  font-size: clamp(2rem, 4vw, 2.8125rem);
-  line-height: 1.15;
-  letter-spacing: -0.012em;
-  font-weight: 450;
+  font-size: clamp(2.35rem, 4.8vw, 3.35rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  font-weight: 600;
   font-variation-settings: "wdth" 94;
 }
+@utility type-display-md {
+  font-size: clamp(1.9rem, 3.8vw, 2.65rem);
+  line-height: 1.14;
+  letter-spacing: -0.018em;
+  font-weight: 600;
+  font-variation-settings: "wdth" 95;
+}
 @utility type-headline-lg {
-  font-size: clamp(1.625rem, 2.6vw, 2rem);
-  line-height: 1.25;
-  font-weight: 500;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  line-height: 1.22;
+  letter-spacing: -0.012em;
+  font-weight: 600;
 }
 @utility type-headline-sm {
   font-size: 1.5rem;
@@ -259,28 +260,38 @@
 
 /* ---------- MD3 cards ---------- */
 @utility card-filled {
-  background: var(--surface-high);
+  background: var(--surface-low);
   color: var(--foreground);
-  border-radius: 16px;
+  border: 1px solid color-mix(in oklch, var(--outline-variant) 75%, transparent);
+  border-radius: 18px;
 }
 @utility card-outlined {
   background: var(--surface-lowest);
   border: 1px solid var(--outline-variant);
-  border-radius: 16px;
+  border-radius: 20px;
   transition:
-    box-shadow 200ms cubic-bezier(0.2, 0, 0, 1),
-    border-color 200ms;
+    box-shadow 220ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 220ms,
+    transform 220ms cubic-bezier(0.2, 0, 0, 1);
   &:hover {
-    box-shadow: var(--elev-1);
+    border-color: color-mix(in oklch, var(--primary) 35%, var(--outline-variant));
+    box-shadow: var(--elev-2);
+    transform: translateY(-2px);
   }
 }
 @utility card-elevated {
-  background: var(--surface-low);
+  background: var(--surface-lowest);
+  border: 1px solid color-mix(in oklch, var(--outline-variant) 70%, transparent);
   box-shadow: var(--elev-1);
-  border-radius: 16px;
-  transition: box-shadow 200ms cubic-bezier(0.2, 0, 0, 1);
+  border-radius: 20px;
+  transition:
+    box-shadow 220ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 220ms,
+    transform 220ms cubic-bezier(0.2, 0, 0, 1);
   &:hover {
+    border-color: color-mix(in oklch, var(--primary) 35%, var(--outline-variant));
     box-shadow: var(--elev-2);
+    transform: translateY(-2px);
   }
 }
 

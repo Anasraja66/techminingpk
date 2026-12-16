@@ -85,14 +85,14 @@ export function DashboardMock() {
   return (
     <div className="rounded-[28px] border border-outline-variant bg-surface p-3 shadow-elev-3 sm:p-4">
       {/* window bar */}
-      <div className="mb-3 flex items-center gap-3 px-2">
-        <div className="flex gap-1.5">
+      <div className="mb-3 flex items-center gap-2 px-1 sm:gap-3 sm:px-2">
+        <div className="hidden gap-1.5 sm:flex">
           <span className="size-2.5 rounded-full bg-outline-variant" />
           <span className="size-2.5 rounded-full bg-outline-variant" />
           <span className="size-2.5 rounded-full bg-outline-variant" />
         </div>
-        <p className="min-w-0 truncate font-mono text-[12px] text-muted-foreground">
-          techminingglobal.com / hubs / pakistan
+        <p className="min-w-0 truncate font-mono text-[11px] text-muted-foreground sm:text-[12px]">
+          techminingglobal.com<span className="hidden sm:inline"> / hubs / pakistan</span>
         </p>
         <span className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full bg-success-container px-2.5 py-0.5 type-label-sm text-on-success-container">
           <Database className="size-3" /> Public data

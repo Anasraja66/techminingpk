@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Globe2, Satellite } from "lucide-react";
+import { Globe2, Linkedin, Satellite } from "lucide-react";
 
 import { BRAND } from "@/lib/platform";
 import { Logo } from "./Logo";
@@ -41,8 +41,19 @@ export function SiteFooter() {
             Simple satellite mineral scans, drilling records, and custom mine operations software —
             built for mining teams in any country.
           </p>
-          <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-outline-variant bg-surface-lowest px-3.5 py-1.5 type-label-lg text-foreground shadow-elev-1">
-            <Globe2 className="size-4 text-primary" /> {BRAND.domain}
+          <div className="mt-5 flex flex-wrap items-center gap-2.5">
+            <div className="inline-flex items-center gap-2 rounded-full border border-outline-variant bg-surface-lowest px-3.5 py-1.5 type-label-lg text-foreground shadow-elev-1">
+              <Globe2 className="size-4 text-primary" /> {BRAND.domain}
+            </div>
+            <a
+              href="https://www.linkedin.com/company/techmining-global"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="TechMining Global on LinkedIn"
+              className="inline-flex items-center gap-2 rounded-full border border-outline-variant bg-surface-lowest px-3.5 py-1.5 type-label-lg text-foreground shadow-elev-1 transition-colors hover:border-primary/50 hover:text-primary"
+            >
+              <Linkedin className="size-4 text-[#0A66C2]" /> LinkedIn
+            </a>
           </div>
         </div>
 
@@ -118,14 +129,32 @@ export function SiteFooter() {
                 Research
               </Link>
             </li>
+            <li>
+              <a
+                href="https://wa.me/447337602625"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="type-body-md text-foreground hover:text-primary"
+              >
+                WhatsApp (+44 7337 602625)
+              </a>
+            </li>
           </ul>
         </div>
       </div>
 
       <div className="border-t border-outline-variant bg-surface-lowest">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 type-body-md text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 pt-5 pb-20 type-body-md text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:pb-16">
           <span>© {new Date().getFullYear()} {BRAND.name}</span>
-          <span>Exploration · Discovery · Mine Operations · Worldwide</span>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link to="/privacy" className="hover:text-primary">
+              Privacy Policy
+            </Link>
+            <Link to="/terms" className="hover:text-primary">
+              Terms of Service
+            </Link>
+            <span className="hidden md:inline">Exploration · Discovery · Mine Operations · Worldwide</span>
+          </div>
         </div>
       </div>
     </footer>

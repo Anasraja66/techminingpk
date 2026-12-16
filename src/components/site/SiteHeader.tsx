@@ -28,18 +28,18 @@ export function SiteHeader() {
           : "border-outline-variant/50 bg-background/95 backdrop-blur-sm",
       )}
     >
-      <div className="mx-auto flex h-[68px] max-w-7xl items-center gap-3 px-4 sm:px-6">
+      <div className="mx-auto flex h-[64px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
         <Logo />
 
         <nav
-          className="ml-3 hidden items-center gap-0.5 rounded-full border border-outline-variant/70 bg-surface-low/80 p-1 xl:flex"
+          className="hidden items-center gap-0.5 rounded-full border border-outline-variant/80 bg-surface-low/90 p-1 shadow-elev-1 xl:flex"
           aria-label="Main"
         >
           {NAV_LINKS.map((l) => (
             <Link
               key={l.to}
               to={l.to}
-              className="whitespace-nowrap rounded-full px-3 py-1.5 type-label-lg text-muted-foreground transition-colors hover:text-foreground"
+              className="whitespace-nowrap rounded-full px-2 py-1.5 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground 2xl:px-2.5"
               activeProps={{ className: "bg-surface-lowest text-primary shadow-elev-1 font-medium" }}
             >
               {l.label}
@@ -47,13 +47,13 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="ml-auto hidden items-center gap-2 md:flex">
-          <Button variant="tonal" size="sm" className="rounded-full px-4" asChild>
+        <div className="hidden shrink-0 items-center gap-1.5 md:flex">
+          <Button variant="tonal" size="sm" className="rounded-full px-3" asChild>
             <Link to="/dashboard">
-              <LayoutDashboard /> Dashboard View
+              <LayoutDashboard /> Dashboard
             </Link>
           </Button>
-          <Button size="sm" className="rounded-full px-4 shadow-elev-1" asChild>
+          <Button size="sm" className="rounded-full px-3 shadow-elev-1" asChild>
             <Link to="/advisor">
               <Sparkles /> AI Site Advisor
             </Link>

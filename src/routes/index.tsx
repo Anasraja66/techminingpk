@@ -5,6 +5,7 @@ import {
   Building2,
   Check,
   Code2,
+  Download,
   FileCheck2,
   Gem,
   Globe2,
@@ -26,7 +27,10 @@ import gspImg from "@/assets/card-gsp-data.jpg";
 import partnerApiImg from "@/assets/card-partner-api.jpg";
 import oreGradeImg from "@/assets/card-ore-grade.jpg";
 import { Button } from "@/components/ui/button";
+import { LandingCaseStudySection } from "@/components/site/CaseStudyShowcase";
 import { CtaBand } from "@/components/site/CtaBand";
+import { SecuritySection } from "@/components/site/SecuritySection";
+import { LandingTeamSection } from "@/components/site/TeamSection";
 import { DashboardMock } from "@/components/site/DashboardMock";
 import { SectionLabel } from "@/components/site/PageIntro";
 import { ServiceCard, type Service } from "@/components/site/ServiceCard";
@@ -158,7 +162,7 @@ function Index() {
   return (
     <>
       {/* Hero */}
-      <section className="mx-auto grid max-w-7xl items-center gap-10 px-4 pt-10 pb-14 sm:px-6 md:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
+      <section className="mx-auto grid max-w-7xl items-center gap-8 px-4 pt-5 pb-12 sm:px-6 md:pt-7 lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:pt-8">
         <div className="animate-rise">
           <span className="inline-flex items-center gap-2 rounded-sm border border-outline-variant bg-surface-lowest py-1.5 pr-3 pl-2 type-label-lg text-muted-foreground">
             <Globe2 className="size-4 text-primary" />
@@ -193,6 +197,11 @@ function Index() {
               <Link to="/dashboard">
                 <LayoutDashboard /> Dashboard View
               </Link>
+            </Button>
+            <Button size="lg" variant="outline" asChild>
+              <a href="/TechMining-Global-Company-Deck.pdf" download="TechMining-Global-Company-Deck.pdf">
+                <Download /> Company Deck (PDF)
+              </a>
             </Button>
           </div>
 
@@ -498,6 +507,8 @@ function Index() {
         <DashboardMock />
       </section>
 
+      <LandingCaseStudySection />
+
       {/* Who it's for */}
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 md:pb-20">
         <SectionLabel>Who it's for</SectionLabel>
@@ -517,6 +528,8 @@ function Index() {
         </ul>
       </section>
 
+      <LandingTeamSection />
+      <SecuritySection />
       <DataSourcesStrip />
       <CtaBand />
     </>

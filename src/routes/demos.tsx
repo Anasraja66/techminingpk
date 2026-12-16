@@ -103,7 +103,30 @@ function Demos() {
           </p>
 
           <div className="mt-6 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-            <div className="min-w-0 overflow-x-auto rounded-[16px] border border-outline-variant bg-surface-lowest">
+            {/* Mobile stacked cards */}
+            <div className="grid gap-3 sm:hidden">
+              {CHAGAI_TARGETS.map((t) => (
+                <div
+                  key={t.id}
+                  className="rounded-[16px] border border-outline-variant bg-surface-lowest p-4"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-sm font-semibold text-primary">{t.id}</span>
+                    <span className="rounded-full bg-primary-container px-2.5 py-0.5 font-mono text-xs font-semibold text-on-primary-container">
+                      RF {t.score}
+                    </span>
+                  </div>
+                  <p className="mt-2 font-mono text-xs text-muted-foreground">{t.coords}</p>
+                  <div className="mt-2 flex items-center justify-between gap-2 text-xs">
+                    <span className="font-mono text-foreground">SWIR: {t.swir}</span>
+                    <span className="text-muted-foreground">{t.status}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Tablet/Desktop table */}
+            <div className="hidden min-w-0 overflow-x-auto rounded-[16px] border border-outline-variant bg-surface-lowest sm:block">
               <table className="w-full text-left text-[13px]">
                 <thead className="border-b border-outline-variant bg-surface-low text-muted-foreground">
                   <tr>
@@ -117,10 +140,10 @@ function Demos() {
                 <tbody className="divide-y divide-outline-variant">
                   {CHAGAI_TARGETS.map((t) => (
                     <tr key={t.id}>
-                      <td className="px-4 py-3 font-mono font-medium text-primary">{t.id}</td>
-                      <td className="px-4 py-3 font-mono text-muted-foreground">{t.coords}</td>
-                      <td className="px-4 py-3 font-mono">{t.swir}</td>
-                      <td className="px-4 py-3 font-mono font-semibold">{t.score}</td>
+                      <td className="whitespace-nowrap px-4 py-3 font-mono font-medium text-primary">{t.id}</td>
+                      <td className="whitespace-nowrap px-4 py-3 font-mono text-muted-foreground">{t.coords}</td>
+                      <td className="whitespace-nowrap px-4 py-3 font-mono">{t.swir}</td>
+                      <td className="whitespace-nowrap px-4 py-3 font-mono font-semibold">{t.score}</td>
                       <td className="px-4 py-3 text-muted-foreground">{t.status}</td>
                     </tr>
                   ))}
